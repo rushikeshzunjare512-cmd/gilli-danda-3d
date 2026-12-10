@@ -1,68 +1,425 @@
-* { box-sizing: border-box; }
-html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #9bcce0; font-family: Inter, Arial, sans-serif; }
-#game-wrap { position: relative; width: 100%; height: 100%; }
-#game { display: block; width: 100%; height: 100%; }
-.hud {
-  position: absolute; top: 16px; left: 16px; width: 265px; padding: 16px;
-  color: #fff; background: rgba(20, 31, 29, .86); border: 1px solid rgba(255,255,255,.2);
-  border-radius: 16px; box-shadow: 0 10px 35px rgba(0,0,0,.22); backdrop-filter: blur(9px);
-}
-.brand { display:flex; align-items:center; gap:9px; font-weight:900; letter-spacing:1px; font-size:18px; margin-bottom:14px; }
-.brand small { color:#f6c66d; font-size:12px; }
-.stats { display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin-bottom:15px; }
-.stats div { background:rgba(255,255,255,.09); border-radius:9px; padding:8px 5px; text-align:center; }
-.stats span { display:block; font-size:11px; color:#c5d4cf; }
-.stats strong { display:block; color:#ffd477; font-size:20px; margin-top:3px; }
-.control { margin:13px 0; }
-.control label { display:flex; justify-content:space-between; font-size:13px; font-weight:700; }
-.control label b { color:#ffd477; }
-input[type=range] { width:100%; accent-color:#f3b64e; margin:12px 0 2px; cursor:pointer; }
-.range-labels { display:flex; justify-content:space-between; color:#b7c6c0; font-size:10px; }
-button { width:100%; border:0; border-radius:9px; padding:12px; margin-top:9px; font-weight:900; letter-spacing:.4px; cursor:pointer; }
-.primary { background:#f2b64f; color:#30200c; }
-.primary:hover { background:#ffd078; }
-.secondary { background:rgba(255,255,255,.12); color:#fff; border:1px solid rgba(255,255,255,.2); }
-.tip { color:#c5d4cf; font-size:11px; line-height:1.45; margin:12px 1px 0; }
-.message { position:absolute; left:50%; bottom:22px; transform:translateX(-50%); max-width:calc(100% - 30px); padding:12px 18px; border-radius:12px; background:rgba(20,31,29,.88); color:white; text-align:center; font-size:14px; box-shadow:0 6px 22px #0003; }
-.crosshair { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); color:#fff9; font-size:24px; text-shadow:0 1px 4px #000; pointer-events:none; }
-@media(max-width:600px) { .hud { top:8px; left:8px; width:210px; padding:11px; } .brand{font-size:15px;margin-bottom:9px}.stats{margin-bottom:9px}.stats strong{font-size:16px}.control{margin:8px 0}.message{bottom:10px;font-size:12px}.tip{font-size:10px} }
 
-/* Touch controls for phones and tablets */
-.mobile-controls { display:none; }
-button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+/* =====================================
+   GILLI DANDA 3D - RESPONSIVE CSS
+   Laptop + Mobile
+===================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  overflow: hidden;
+  background: #9bcce0;
+  font-family: Inter, Arial, sans-serif;
+  overscroll-behavior: none;
+}
+
+#game-wrap {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+#game {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+/* =====================================
+   HUD PANEL
+===================================== */
+
+.hud {
+  position: absolute;
+  z-index: 5;
+  top: 16px;
+  left: 16px;
+  width: 265px;
+  padding: 16px;
+  color: #fff;
+  background: rgba(20, 31, 29, .86);
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 16px;
+  box-shadow: 0 10px 35px rgba(0,0,0,.22);
+  backdrop-filter: blur(9px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  font-size: 18px;
+  margin-bottom: 14px;
+}
+
+.brand small {
+  color: #f6c66d;
+  font-size: 12px;
+}
+
+/* =====================================
+   SCORE STATS
+===================================== */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  margin-bottom: 15px;
+}
+
+.stats div {
+  background: rgba(255,255,255,.09);
+  border-radius: 9px;
+  padding: 8px 5px;
+  text-align: center;
+}
+
+.stats span {
+  display: block;
+  font-size: 11px;
+  color: #c5d4cf;
+}
+
+.stats strong {
+  display: block;
+  color: #ffd477;
+  font-size: 20px;
+  margin-top: 3px;
+}
+
+/* =====================================
+   AIM AND POWER CONTROLS
+===================================== */
+
+.control {
+  margin: 13px 0;
+}
+
+.control label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.control label b {
+  color: #ffd477;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: #f3b64e;
+  margin: 12px 0 2px;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.range-labels {
+  display: flex;
+  justify-content: space-between;
+  color: #b7c6c0;
+  font-size: 10px;
+}
+
+/* =====================================
+   BUTTONS
+===================================== */
+
+button {
+  width: 100%;
+  border: 0;
+  border-radius: 9px;
+  padding: 12px;
+  margin-top: 9px;
+  font-weight: 900;
+  letter-spacing: .4px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.primary {
+  background: #f2b64f;
+  color: #30200c;
+}
+
+.primary:hover {
+  background: #ffd078;
+}
+
+.secondary {
+  background: rgba(255,255,255,.12);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,.2);
+}
+
+/* =====================================
+   MESSAGE AND CROSSHAIR
+===================================== */
+
+.tip {
+  color: #c5d4cf;
+  font-size: 11px;
+  line-height: 1.45;
+  margin: 12px 1px 0;
+}
+
+.message {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 30px);
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: rgba(20,31,29,.88);
+  color: white;
+  text-align: center;
+  font-size: 14px;
+  box-shadow: 0 6px 22px #0003;
+}
+
+.crosshair {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%);
+  color: #fff9;
+  font-size: 24px;
+  text-shadow: 0 1px 4px #000;
+  pointer-events: none;
+}
+
+/* =====================================
+   MOBILE CONTROLS
+===================================== */
+
+.mobile-controls {
+  display: none;
+}
+
+#aim-left,
+#aim-right,
+#touch-hit {
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+/* =====================================
+   TABLET AND MOBILE
+===================================== */
+
 @media (max-width: 700px), (pointer: coarse) {
-  html, body { overscroll-behavior:none; }
-  .hud { top:8px; left:8px; width:min(205px, 54vw); padding:10px; }
-  .brand { font-size:14px; margin-bottom:7px; }
-  .stats { gap:4px; margin-bottom:7px; }
-  .stats div { padding:5px 3px; }
-  .stats span { font-size:9px; }
-  .stats strong { font-size:15px; }
-  .control { margin:7px 0; }
-  .control label { font-size:11px; }
-  input[type=range] { margin:8px 0 1px; min-height:24px; }
-  .range-labels { font-size:9px; }
-  .hud #hit, .hud #restart { padding:9px 5px; font-size:10px; margin-top:6px; }
-  .tip { font-size:9px; margin-top:7px; }
-  .message { bottom:76px; font-size:11px; padding:9px 12px; }
+
+  html,
+  body {
+    overscroll-behavior: none;
+  }
+
+  .hud {
+    top: 8px;
+    left: 8px;
+    width: min(205px, 54vw);
+    padding: 10px;
+  }
+
+  .brand {
+    font-size: 14px;
+    margin-bottom: 7px;
+  }
+
+  .brand small {
+    font-size: 10px;
+  }
+
+  .stats {
+    gap: 4px;
+    margin-bottom: 7px;
+  }
+
+  .stats div {
+    padding: 5px 3px;
+  }
+
+  .stats span {
+    font-size: 9px;
+  }
+
+  .stats strong {
+    font-size: 15px;
+  }
+
+  .control {
+    margin: 7px 0;
+  }
+
+  .control label {
+    font-size: 11px;
+  }
+
+  input[type="range"] {
+    margin: 8px 0 1px;
+    min-height: 24px;
+  }
+
+  .range-labels {
+    font-size: 9px;
+  }
+
+  .hud #hit,
+  .hud #restart {
+    padding: 9px 5px;
+    font-size: 10px;
+    margin-top: 6px;
+  }
+
+  .tip {
+    font-size: 9px;
+    margin-top: 7px;
+  }
+
+  .message {
+    bottom: 76px;
+    font-size: 11px;
+    padding: 9px 12px;
+  }
+
+  /* Touch control panel */
+
   .mobile-controls {
-    display:flex; position:absolute; left:0; right:0; bottom:12px;
-    justify-content:center; align-items:center; gap:14px;
-    padding:0 12px; pointer-events:none;
+    display: flex;
+    position: absolute;
+    z-index: 10;
+    left: 0;
+    right: 0;
+    bottom: 12px;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    padding: 0 12px;
+    pointer-events: none;
   }
+
   .mobile-controls button {
-    pointer-events:auto; width:58px; height:52px; margin:0;
-    border-radius:14px; font-size:20px; box-shadow:0 4px 12px #0005;
-    touch-action:none; user-select:none;
+    pointer-events: auto;
+    width: 58px;
+    min-width: 58px;
+    height: 52px;
+    min-height: 52px;
+    margin: 0;
+    padding: 8px;
+    border-radius: 14px;
+    font-size: 20px;
+    box-shadow: 0 4px 12px #0005;
+    touch-action: none;
   }
+
   .mobile-controls .touch-hit {
-    width:132px; background:#f2b64f; color:#30200c;
-    font-size:14px; letter-spacing:.5px;
+    width: 132px;
+    min-width: 132px;
+    background: #f2b64f;
+    color: #30200c;
+    font-size: 14px;
+    letter-spacing: .5px;
   }
 }
-@media (max-width:380px) {
-  .hud { width:184px; }
-  .mobile-controls { gap:9px; }
-  .mobile-controls button { width:50px; height:48px; }
-  .mobile-controls .touch-hit { width:112px; font-size:12px; }
+
+/* =====================================
+   SMALL MOBILE SCREENS
+===================================== */
+
+@media (max-width: 380px) {
+
+  .hud {
+    width: 184px;
+  }
+
+  .mobile-controls {
+    gap: 9px;
+  }
+
+  .mobile-controls button {
+    width: 50px;
+    min-width: 50px;
+    height: 48px;
+    min-height: 48px;
+  }
+
+  .mobile-controls .touch-hit {
+    width: 112px;
+    min-width: 112px;
+    font-size: 12px;
+  }
+
 }
+
+/* =====================================
+   MOBILE LANDSCAPE
+===================================== */
+
+@media (max-height: 500px) and (orientation: landscape) {
+
+  .hud {
+    top: 5px;
+    left: 5px;
+    width: 190px;
+    padding: 7px;
+  }
+
+  .brand {
+    margin-bottom: 4px;
+  }
+
+  .stats {
+    margin-bottom: 4px;
+  }
+
+  .control {
+    margin: 4px 0;
+  }
+
+  .tip {
+    display: none;
+  }
+
+  .mobile-controls {
+    bottom: 7px;
+  }
+
+  .message {
+    bottom: 65px;
+  }
+}
+
+/* =====================================
+   DESKTOP
+===================================== */
+
+@media (min-width: 701px) and (pointer: fine) {
+
+  .mobile-controls {
+    display: none;
+  }
+
+}
+
