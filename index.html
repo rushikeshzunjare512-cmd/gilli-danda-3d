@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gilli Danda 3D</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="game-wrap">
+    <canvas id="game"></canvas>
+
+    <section class="hud">
+      <div class="brand">🏏 <span>GILLI DANDA <small>3D</small></span></div>
+      <div class="stats">
+        <div><span>Score</span><strong id="score">0</strong></div>
+        <div><span>Hits</span><strong id="hits">0</strong></div>
+        <div><span>Best</span><strong id="best">0</strong></div>
+      </div>
+      <div class="control">
+        <label for="aim">Aim <b id="aim-value">0°</b></label>
+        <input id="aim" type="range" min="-30" max="30" value="0" step="1" />
+        <div class="range-labels"><span>Left</span><span>Right</span></div>
+      </div>
+      <div class="control">
+        <label for="power">Hit power <b id="power-value">75%</b></label>
+        <input id="power" type="range" min="45" max="100" value="75" />
+      </div>
+      <button id="hit" class="primary">SWING DANDA · SPACE</button>
+      <button id="restart" class="secondary">New round ↻</button>
+      <p class="tip">The wooden target moves left and right. Aim ahead, then hit!</p>
+    </section>
+
+    <div id="message" class="message">Aim ahead of the moving target, then hit the gilli.</div>
+    <div class="crosshair">+</div>
+
+    <div class="mobile-controls" aria-label="Touch game controls">
+      <button id="aim-left" class="touch-btn" aria-label="Aim left">◀</button>
+      <button id="touch-hit" class="touch-hit">HIT GILLI</button>
+      <button id="aim-right" class="touch-btn" aria-label="Aim right">▶</button>
+    </div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
