@@ -9,14 +9,35 @@ const camera = new THREE.PerspectiveCamera(48, innerWidth / innerHeight, 0.1, 15
 camera.position.set(0, 8.5, 17.5);
 camera.lookAt(0, 1.1, -5);
 
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+// const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+// renderer.setSize(innerWidth, innerHeight);
+// renderer.setPixelRatio(Math.min(devicePixelRatio, 1.7));
+// renderer.shadowMap.enabled = true;
+// renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+// renderer.outputColorSpace = THREE.SRGBColorSpace;
+// renderer.toneMapping = THREE.ACESFilmicToneMapping;
+// renderer.toneMappingExposure = 1.15;
+
+
+const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
+
+const renderer = new THREE.WebGLRenderer({
+  canvas,
+  antialias: !isCoarsePointer,
+  powerPreference: 'high-performance'
+});
+
 renderer.setSize(innerWidth, innerHeight);
-renderer.setPixelRatio(Math.min(devicePixelRatio, 1.7));
+renderer.setPixelRatio(
+  Math.min(window.devicePixelRatio || 1, isCoarsePointer ? 1.25 : 1.7)
+);
+
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.15;
+
 
 scene.add(new THREE.HemisphereLight(0xe5f6ff, 0x66733e, 2.0));
 const sun = new THREE.DirectionalLight(0xffedca, 3.0);
@@ -175,11 +196,64 @@ function swing() {
 $('hit').addEventListener('click', swing);
 
 // Touch-friendly aim buttons: each tap adjusts aim by 2 degrees.
+// function adjustAim(direction) {
+//   if (phase !== 'ready') return;
+//   aimInput.value = Math.max(-30, Math.min(30, Number(aimInput.value) + direction * 2));
+//   updateAimLabels();
+// }
+
 function adjustAim(direction) {
   if (phase !== 'ready') return;
-  aimInput.value = Math.max(-30, Math.min(30, Number(aimInput.value) + direction * 2));
+
+  aimInput.value = Math.max(
+    -30,
+    Math.min(30, Number(aimInput.value) + direction * 2)
+  );
+
   updateAimLabels();
 }
+
+let aimHoldInterval = null;
+
+function stopAimHold() {
+  if (aimHoldInterval !== null) {
+    clearInterval(aimHoldInterval);
+    aimHoldInterval = null;
+  }
+}
+
+function setupAimButton(id, direction) {
+  const button = $(id);
+
+  button.addEventListener('pointerdown', (event) => {
+    event.preventDefault();
+    if (phase !== 'ready') return;
+
+    stopAimHold();
+    adjustAim(direction);
+
+    button.setPointerCapture(event.pointerId);
+
+    aimHoldInterval = setInterval(() => {
+      adjustAim(direction);
+    }, 120);
+  });
+
+  button.addEventListener('pointerup', stopAimHold);
+  button.addEventListener('pointercancel', stopAimHold);
+  button.addEventListener('lostpointercapture', stopAimHold);
+}
+
+setupAimButton('aim-left', -1);
+setupAimButton('aim-right', 1);
+
+$('touch-hit').addEventListener('pointerdown', (event) => {
+  event.preventDefault();
+  swing();
+});
+
+window.addEventListener('blur', stopAimHold);
+
 $('aim-left').addEventListener('click', () => adjustAim(-1));
 $('aim-right').addEventListener('click', () => adjustAim(1));
 $('touch-hit').addEventListener('click', swing);
@@ -271,7 +345,42 @@ function animate() {
 
 resetRound();
 animate();
-window.addEventListener('resize', () => {
-  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
-  renderer.setSize(innerWidth, innerHeight);
+// window.addEventListener('resize', () => {
+//   camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+//   renderer.setSize(innerWidth, innerHeight);
+// });
+
+function resizeGame() {
+  const width = Math.max(1, window.innerWidth);
+  const height = Math.max(1, window.innerHeight);
+  const portrait = height > width;
+
+  camera.aspect = width / height;
+  camera.fov = portrait ? 58 : 48;
+
+  if (portrait) {
+    camera.position.set(0, 11.5, 24);
+  } else {
+    camera.position.set(0, 8.5, 17.5);
+  }
+
+  camera.updateProjectionMatrix();
+
+  renderer.setPixelRatio(
+    Math.min(window.devicePixelRatio || 1, isCoarsePointer ? 1.25 : 1.7)
+  );
+
+  renderer.setSize(width, height);
+}
+
+window.addEventListener('resize', resizeGame);
+window.addEventListener('orientationchange', () => {
+  setTimeout(resizeGame, 150);
 });
+
+if (window.visualViewport) {
+  window.visualViewport.addEventListener('resize', resizeGame);
+}
+
+resizeGame();
+
